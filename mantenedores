@@ -1,0 +1,920 @@
+index.html<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórum de Mantenedores 2026 — Cronograma Executivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D;
+    --black2: #1F1F1F;
+    --red: #C0111F;
+    --red-dark: #8B0000;
+    --blush: #FDECEA;
+    --offwhite: #F2F2F2;
+    --white: #FFFFFF;
+    --gray: #888;
+    --gray2: #555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  .hero {
+    background: var(--black);
+    border-bottom: 2px solid var(--red);
+    padding: 60px 80px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 400px;
+    background: linear-gradient(135deg, transparent 40%, rgba(192,17,31,0.07) 100%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .hero-title span { color: var(--red); }
+  .hero-subtitle {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero-right { text-align: right; flex-shrink: 0; }
+  .hero-client {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .hero-client-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--offwhite);
+    letter-spacing: 3px;
+  }
+  .hero-divider { width: 40px; height: 2px; background: var(--red); margin: 10px 0 10px auto; }
+  .hero-agency {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .hero-agency strong { color: var(--red); font-weight: 500; }
+  .nav {
+    background: var(--black2);
+    border-bottom: 1px solid #333;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--white); }
+  .nav-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .section { display: none; }
+  .section.active { display: block; }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #222;
+  }
+  .stat-card { background: var(--black2); padding: 40px 36px; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    margin-top: 8px;
+  }
+  .stat-desc { font-size: 13px; color: #bbb; margin-top: 6px; line-height: 1.5; }
+  .timeline-bar {
+    background: var(--black2);
+    padding: 48px 80px;
+    border-top: 1px solid #222;
+  }
+  .timeline-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .phases-row { display: flex; gap: 2px; align-items: stretch; }
+  .phase-block {
+    flex: 1;
+    padding: 16px 14px;
+    background: var(--black);
+    border-top: 3px solid #333;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .phase-block:hover { background: #1a1a1a; }
+  .phase-block.current { border-top-color: var(--red); background: rgba(192,17,31,0.08); }
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #444;
+    line-height: 1;
+  }
+  .phase-block.current .phase-num { color: var(--red); }
+  .phase-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .phase-block.current .phase-name { color: #bbb; }
+  .phase-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #444;
+    margin-top: 8px;
+  }
+  .phase-block.current .phase-period { color: var(--red); }
+  .deliverables-section { padding: 0 80px 60px; background: var(--black); }
+  .section-header {
+    padding: 40px 0 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 0;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .section-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--red-dark);
+    color: var(--blush);
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .del-table { width: 100%; border-collapse: collapse; }
+  .del-table thead tr { background: var(--red-dark); }
+  .del-table thead th {
+    padding: 14px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blush);
+    text-align: left;
+  }
+  .del-table tbody tr:nth-child(odd) { background: rgba(253,236,234,0.04); }
+  .del-table tbody tr:nth-child(even) { background: rgba(242,242,242,0.02); }
+  .del-table tbody tr:hover { background: rgba(192,17,31,0.08); }
+  .del-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: #ccc;
+    border-bottom: 1px solid #1a1a1a;
+    vertical-align: top;
+  }
+  .del-table td:first-child { font-weight: 500; color: var(--white); }
+  .cat-label {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-top: 4px;
+  }
+  .cat-estrategico { background: rgba(192,17,31,0.2); color: #ff6b8a; border: 1px solid rgba(192,17,31,0.4); }
+  .cat-tecnico { background: rgba(0,120,200,0.15); color: #6bf; border: 1px solid rgba(0,120,200,0.3); }
+  .cat-gestao { background: rgba(80,200,80,0.1); color: #7d7; border: 1px solid rgba(80,200,80,0.25); }
+  .cat-final { background: rgba(200,160,0,0.12); color: #dd9; border: 1px solid rgba(200,160,0,0.3); }
+  .phases-container { padding: 0; }
+  .phase-section { border-bottom: 1px solid #1a1a1a; }
+  .phase-header {
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    cursor: pointer;
+    background: var(--black2);
+    transition: background 0.2s;
+  }
+  .phase-header:hover { background: #1a1a1a; }
+  .phase-header.open { background: rgba(192,17,31,0.06); }
+  .phase-big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--red);
+    line-height: 1;
+    opacity: 0.7;
+    flex-shrink: 0;
+    width: 60px;
+  }
+  .phase-info { flex: 1; }
+  .phase-info-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .phase-info-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .phase-info-period { font-size: 12px; color: #666; margin-top: 4px; }
+  .phase-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .phase-header.open .phase-toggle { color: var(--red); }
+  .phase-body { display: none; padding: 0 80px 40px; }
+  .phase-body.open { display: block; }
+  .step-card {
+    background: var(--black2);
+    border-left: 3px solid var(--red-dark);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .step-card.highlight { border-left-color: var(--red); }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-objective { font-size: 13px; color: #aaa; margin-bottom: 16px; font-style: italic; }
+  .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .step-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .step-list { list-style: none; }
+  .step-list li {
+    font-size: 12px;
+    color: #bbb;
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .step-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--red-dark);
+    font-size: 10px;
+  }
+  .extraordinary-box {
+    background: rgba(192,17,31,0.06);
+    border: 1px solid rgba(192,17,31,0.25);
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+  .extra-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .extra-list { list-style: none; }
+  .extra-list li {
+    font-size: 12px;
+    color: #ddd;
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+  .extra-list li::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 9px;
+  }
+  .global-section { padding: 0 80px 60px; background: var(--black); }
+  .global-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #1a1a1a; margin-top: 0; }
+  .global-item { background: var(--black); padding: 32px 36px; }
+  .global-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .global-title { font-size: 15px; font-weight: 600; color: var(--white); margin: 8px 0 4px; }
+  .global-desc { font-size: 12px; color: #888; line-height: 1.6; }
+  .global-items-list { list-style: none; margin-top: 12px; }
+  .global-items-list li {
+    font-size: 12px;
+    color: #aaa;
+    padding: 2px 0 2px 12px;
+    position: relative;
+  }
+  .global-items-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 16px;
+    line-height: 1;
+    top: 1px;
+  }
+  .footer {
+    background: var(--black2);
+    border-top: 1px solid var(--red);
+    padding: 24px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    .hero-right { text-align: left; }
+    .hero-divider { margin: 10px 0; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .timeline-bar { padding: 32px 24px; }
+    .phases-row { flex-wrap: wrap; }
+    .deliverables-section { padding: 0 24px 40px; }
+    .global-section { padding: 0 24px 40px; }
+    .phase-header { padding: 24px; }
+    .phase-body { padding: 0 24px 32px; }
+    .footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .global-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Cronograma Executivo · Tempos e Movimentos</div>
+    <div class="hero-title">Fórum de<br><span>Mantenedores</span><br>2026</div>
+    <div class="hero-subtitle">FIRMA Prod + ARCO Educação</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-client">Cliente</div>
+    <div class="hero-client-name">ARCO<br>EDUCAÇÃO</div>
+    <div class="hero-divider"></div>
+    <div class="hero-agency">Produção <strong>FIRMA PROD</strong></div>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">Visão Geral</button>
+  <button class="nav-btn" onclick="showSection('entregaveis')">Entregáveis</button>
+  <button class="nav-btn" onclick="showSection('fases')">Fases do Projeto</button>
+  <button class="nav-btn" onclick="showSection('global')">Nível Global</button>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="section active">
+    <div class="overview-grid">
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Fases do Projeto</div>
+        <div class="stat-desc">Do kickoff estratégico ao relatório pós-evento</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Versões de Aprovação</div>
+        <div class="stat-desc">V1 Conceito · V2 Desenvolvimento · V3 Executivo Final</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Entregáveis</div>
+        <div class="stat-desc">Estratégicos, Técnicos, de Gestão e Finais</div>
+      </div>
+    </div>
+    <div class="timeline-bar">
+      <div class="timeline-label">Timeline do Projeto — Junho a Agosto 2026</div>
+      <div class="phases-row">
+        <div class="phase-block current" onclick="showSection('fases')">
+          <div class="phase-num">01</div>
+          <div class="phase-name">Imersão &amp; Kickoff</div>
+          <div class="phase-period">Jun / Sem. 1–2</div>
+        </div>
+        <div class="phase-block" onclick="showSection('fases')">
+          <div class="phase-num">02</div>
+          <div class="phase-name">Conceito &amp; Projeto V1</div>
+          <div class="phase-period">Jun / Sem. 3–4</div>
+        </div>
+        <div class="phase-block" onclick="showSection('fases')">
+          <div class="phase-num">03</div>
+          <div class="phase-name">Desenvolvimento V2</div>
+          <div class="phase-period">Jul / Sem. 1–3</div>
+        </div>
+        <div class="phase-block" onclick="showSection('fases')">
+          <div class="phase-num">04</div>
+          <div class="phase-name">Executivo V3</div>
+          <div class="phase-period">Ago / Sem. 1</div>
+        </div>
+        <div class="phase-block" onclick="showSection('fases')">
+          <div class="phase-num">05</div>
+          <div class="phase-name">Pré-evento &amp; Operação</div>
+          <div class="phase-period">Ago / Semana do Evento</div>
+        </div>
+        <div class="phase-block" onclick="showSection('fases')">
+          <div class="phase-num">06</div>
+          <div class="phase-name">Pós-evento</div>
+          <div class="phase-period">Ago / Após Evento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTREGÁVEIS -->
+  <section id="entregaveis" class="section">
+    <div class="deliverables-section">
+      <div class="section-header">
+        <div class="section-title">Entregáveis Principais</div>
+        <div class="section-badge">Visão Completa</div>
+      </div>
+      <table class="del-table">
+        <thead>
+          <tr>
+            <th style="width:30%">Entregável</th>
+            <th style="width:15%">Categoria</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Conceito Criativo do Evento<br><span class="cat-label cat-estrategico">Estratégico</span></td><td>Criação</td><td>Linha narrativa, conceito dos 5 anos, storytelling e naming de experiências</td></tr>
+          <tr><td>Moodboard Visual<br><span class="cat-label cat-estrategico">Estratégico</span></td><td>Criação</td><td>Paleta de cores, referências, materiais, iluminação e texturas</td></tr>
+          <tr><td>Jornada do Participante<br><span class="cat-label cat-estrategico">Estratégico</span></td><td>Experiência</td><td>Mapa emocional do evento, pontos WOW e estratégia instagramável</td></tr>
+          <tr><td>Planta Baixa<br><span class="cat-label cat-tecnico">Técnico</span></td><td>Arquitetura</td><td>Fluxo do público, circulação, entrada, credenciamento, palco, plenária e áreas instagramáveis</td></tr>
+          <tr><td>Projeto Cenográfico<br><span class="cat-label cat-tecnico">Técnico</span></td><td>Cenografia</td><td>Palco, LED, esfera cenográfica, elementos suspensos, XPS, comunicação visual e ambientação</td></tr>
+          <tr><td>Projeto Arquitetônico<br><span class="cat-label cat-tecnico">Técnico</span></td><td>Arquitetura</td><td>Layout técnico, estruturas, medidas e fluxo operacional</td></tr>
+          <tr><td>Projeto Técnico Executivo<br><span class="cat-label cat-tecnico">Técnico</span></td><td>Operação</td><td>Fluxo operacional, planta elétrica e audiovisual, plano de montagem e checklist</td></tr>
+          <tr><td>Cronograma Executivo<br><span class="cat-label cat-gestao">Gestão</span></td><td>Gestão</td><td>Cronograma geral, operacional e de fornecedores com marcos e aprovações</td></tr>
+          <tr><td>Plano de Contingência<br><span class="cat-label cat-gestao">Gestão</span></td><td>Gestão</td><td>Protocolos para chuva, energia, equipamentos, internet e fornecedores backup</td></tr>
+          <tr><td>PDF Executivo Completo<br><span class="cat-label cat-final">Final</span></td><td>Entregável Final</td><td>Documento master completo da operação do evento</td></tr>
+          <tr><td>Manual Operacional<br><span class="cat-label cat-final">Final</span></td><td>Entregável Final</td><td>Entrada de fornecedores, cronograma hora a hora, contatos, fluxos e equipes</td></tr>
+          <tr><td>Relatório Pós-evento<br><span class="cat-label cat-final">Final</span></td><td>Pós-evento</td><td>Resultados, lições aprendidas, registro fotográfico e oportunidades futuras</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FASES -->
+  <section id="fases" class="section">
+    <div class="phases-container">
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">01</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Junho · Semanas 1 e 2</div>
+            <div class="phase-info-name">Imersão, Diagnóstico &amp; Kickoff</div>
+            <div class="phase-info-period">Alinhamento estratégico · Inteligência criativa · Levantamento técnico</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card highlight">
+            <div class="step-title">1. Kickoff Oficial com Cliente</div>
+            <div class="step-objective">Realizar alinhamento estratégico inicial e entendimento profundo do evento.</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis</div>
+                <ul class="step-list"><li>Ata da reunião</li><li>Briefing consolidado</li><li>Linha macro do projeto</li><li>Definição de expectativas</li><li>Aprovação de cronograma inicial</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Pontos Obrigatórios</div>
+                <ul class="step-list"><li>Objetivos do evento</li><li>Público esperado</li><li>Expectativa visual</li><li>Histórico das últimas edições</li><li>Budget macro</li><li>Limitações do espaço</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Participantes</div>
+                <ul class="step-list"><li>Vanessa</li><li>Thamara</li><li>Augusto</li><li>Laura</li><li>Direção FIRMA</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">2. Imersão Estratégica</div>
+            <div class="step-objective">Construção da inteligência criativa do projeto.</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis</div>
+                <ul class="step-list"><li>Pesquisa de referências</li><li>Benchmark internacional</li><li>Tendências cenográficas</li><li>Tendências de experiência</li><li>Estudos de fluxo</li><li>Pesquisa instagramável</li></ul>
+              </div>
+            </div>
+            <div class="extraordinary-box">
+              <div class="extra-label">Sugestão Extraordinária</div>
+              <ul class="extra-list"><li>Mapa emocional do evento</li><li>Jornada do participante</li><li>Pontos WOW</li></ul>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">3. Levantamento Técnico</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis</div>
+                <ul class="step-list"><li>Recebimento das plantas DWG</li><li>Estudo técnico do hotel</li><li>Mapeamento de colunas</li><li>Pé-direito / Energia</li><li>Acessos / Backstage / Docas</li><li>Elevadores / Fluxo operacional</li></ul>
+              </div>
+            </div>
+            <div class="extraordinary-box">
+              <div class="extra-label">Sugestão Premium</div>
+              <ul class="extra-list"><li>Mapa de gargalos</li><li>Mapa de circulação inteligente</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">02</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Junho · Semanas 3 e 4</div>
+            <div class="phase-info-name">Conceito &amp; Projeto V1</div>
+            <div class="phase-info-period">Reunião Pré-V1 · Entrega do Conceito Criativo</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card highlight">
+            <div class="step-title">Reunião Pré-V1 (Obrigatória)</div>
+            <div class="step-objective">Garantir alinhamento antes da primeira entrega oficial.</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">O que validar</div>
+                <ul class="step-list"><li>Conceito criativo</li><li>Direção estética</li><li>Necessidades operacionais</li><li>Expectativas da ARCO</li><li>Fluxo do evento</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis da Reunião</div>
+                <ul class="step-list"><li>Ata executiva</li><li>Lista de ajustes</li><li>Aprovação para desenvolvimento V1</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">Entrega V1 — Conceito Criativo</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">1. Planta Baixa Conceitual</div>
+                <ul class="step-list"><li>Fluxo do público</li><li>Circulação / Entrada</li><li>Credenciamento / Palco</li><li>Plenária / Áreas instagramáveis</li><li>Experiências</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">2. Projeto Cenográfico Conceitual</div>
+                <ul class="step-list"><li>Palco / LED</li><li>Esfera cenográfica</li><li>Elementos suspensos / XPS</li><li>Comunicação visual</li><li>Ambientação</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">3. Conceito Criativo</div>
+                <ul class="step-list"><li>Linha narrativa</li><li>Conceito dos 5 anos</li><li>Naming de experiências</li><li>Storytelling do evento</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">4. Moodboard Executivo</div>
+                <ul class="step-list"><li>Paleta de cores</li><li>Referências / Materiais</li><li>Iluminação / Texturas</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">03</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Julho · Semanas 1 a 3</div>
+            <div class="phase-info-name">Desenvolvimento V2</div>
+            <div class="phase-info-period">Reunião Pré-V2 · Projeto Desenvolvido · Simulações</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card highlight">
+            <div class="step-title">Reunião Pré-V2 (Obrigatória)</div>
+            <div class="step-objective">Validar evolução do projeto antes da entrega técnica.</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">O que validar</div>
+                <ul class="step-list"><li>Experiências</li><li>Operação / Cenografia</li><li>Materiais / Orçamento</li><li>Fornecedores</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">Entrega V2 — Projeto Desenvolvido</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Planta Baixa Refinada</div>
+                <ul class="step-list"><li>Medidas reais</li><li>Circulação final</li><li>Áreas técnicas / Backstage</li><li>Operação</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Projeto Cenográfico Refinado</div>
+                <ul class="step-list"><li>Renderizações / Perspectivas</li><li>Materiais / Iluminação</li><li>Estruturas</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Experiências do Público</div>
+                <ul class="step-list"><li>Espaços instagramáveis</li><li>Ações emocionais</li><li>Pontos fotográficos</li><li>Jornada sensorial</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Gestão Operacional</div>
+                <ul class="step-list"><li>Cronograma de montagem</li><li>Cronograma de desmontagem</li><li>Mapa de fornecedores</li><li>Necessidades técnicas</li></ul>
+              </div>
+            </div>
+            <div class="extraordinary-box">
+              <div class="extra-label">Sugestão Extraordinária</div>
+              <ul class="extra-list"><li>Simulação 3D do fluxo do público</li><li>Tour virtual do evento</li><li>Mockups realistas</li><li>Vídeo teaser conceitual</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">04</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Agosto · Semana 1</div>
+            <div class="phase-info-name">Projeto Executivo V3</div>
+            <div class="phase-info-period">Reunião Pré-V3 · Executivo Final · PDF Master</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card highlight">
+            <div class="step-title">Reunião Pré-V3 (Obrigatória)</div>
+            <div class="step-objective">Último alinhamento antes da aprovação final.</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">O que validar</div>
+                <ul class="step-list"><li>Fornecedores / Operação</li><li>Cronograma / Montagem</li><li>Aprovações / Hotel / Logística</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">Entrega V3 — Executivo Final</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Projeto Executivo Completo</div>
+                <ul class="step-list"><li>Planta final / Cenografia final</li><li>Projeto arquitetônico final</li><li>Medidas finais / Estruturas</li><li>Elétrica / AV / Operação</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Manual Operacional</div>
+                <ul class="step-list"><li>Entrada de fornecedores</li><li>Cronograma hora a hora</li><li>Contatos / Fluxos / Equipes</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Checklist Geral</div>
+                <ul class="step-list"><li>Montagem / Cenografia / LED</li><li>Palco / Áudio / Iluminação</li><li>Limpeza / Staff</li></ul>
+              </div>
+              <div class="step-group">
+                <div class="step-group-label">Plano de Contingência</div>
+                <ul class="step-list"><li>Chuva / Energia</li><li>Equipamentos / Internet</li><li>Fornecedor backup</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">05</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Agosto · Semana do Evento</div>
+            <div class="phase-info-name">Pré-evento &amp; Operação</div>
+            <div class="phase-info-period">Montagem Técnica · Vistoria · Operação Completa</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card">
+            <div class="step-title">Montagem Técnica</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis</div>
+                <ul class="step-list"><li>Conferência de medidas</li><li>Alinhamento LED / Nivelamento</li><li>XPS / Backdrops</li><li>Comunicação visual / Instalações</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">Vistoria Técnica</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Entregáveis</div>
+                <ul class="step-list"><li>Testes gerais</li><li>Simulação de fluxo / Palco</li><li>Testes de iluminação</li><li>Testes instagramáveis</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card highlight">
+            <div class="step-title">Operação do Evento — Gestão Completa</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Áreas de Atuação</div>
+                <ul class="step-list"><li>Coordenação / Produção</li><li>Técnica / Palco / Staff</li><li>Experiência do público</li><li>Gestão de crises</li><li>Relacionamento cliente</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-big-num">06</div>
+          <div class="phase-info">
+            <div class="phase-info-tag">Agosto · Após o Evento</div>
+            <div class="phase-info-name">Pós-evento &amp; Debriefing</div>
+            <div class="phase-info-period">Relatório Executivo · Relatório Visual · Reunião de Debriefing</div>
+          </div>
+          <div class="phase-toggle">+ Ver detalhes</div>
+        </div>
+        <div class="phase-body">
+          <div class="step-card">
+            <div class="step-title">Relatório Executivo</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Conteúdo</div>
+                <ul class="step-list"><li>Resultados / Problemas</li><li>Soluções / Melhorias</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-title">Relatório Visual</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Conteúdo</div>
+                <ul class="step-list"><li>Fotos / Bastidores</li><li>Cases / Before &amp; after</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="step-card highlight">
+            <div class="step-title">Reunião de Debriefing</div>
+            <div class="step-grid">
+              <div class="step-group">
+                <div class="step-group-label">Pauta</div>
+                <ul class="step-list"><li>Lições aprendidas</li><li>Melhorias para as próximas edições</li><li>Oportunidades futuras</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NÍVEL GLOBAL -->
+  <section id="global" class="section">
+    <div class="global-section">
+      <div class="section-header">
+        <div class="section-title">Nível Agência Global</div>
+        <div class="section-badge">7 Diferenciais</div>
+      </div>
+      <div class="global-grid">
+        <div class="global-item">
+          <div class="global-num">01</div>
+          <div class="global-title">Central de Projeto</div>
+          <div class="global-desc">Plataforma centralizada de gestão executiva com visibilidade total para o cliente.</div>
+          <ul class="global-items-list"><li>Notion / Monday / ClickUp</li><li>Cronograma e aprovações em tempo real</li><li>Pendências e status visual</li></ul>
+        </div>
+        <div class="global-item">
+          <div class="global-num">02</div>
+          <div class="global-title">Dashboard Executivo do Cliente</div>
+          <div class="global-desc">O cliente acompanha todo o projeto com transparência e autonomia.</div>
+          <ul class="global-items-list"><li>Status e aprovações</li><li>Percentual concluído</li><li>Próximos passos</li></ul>
+        </div>
+        <div class="global-item">
+          <div class="global-num">03</div>
+          <div class="global-title">Ritual de Comunicação</div>
+          <div class="global-desc">Cadência estruturada que mantém todos os stakeholders alinhados.</div>
+          <ul class="global-items-list"><li>Reunião semanal interna</li><li>Reunião quinzenal com cliente</li><li>Relatório semanal PDF</li><li>Grupo oficial operacional</li></ul>
+        </div>
+        <div class="global-item">
+          <div class="global-num">04</div>
+          <div class="global-title">Event Book</div>
+          <div class="global-desc">Um livro completo do evento que registra todo o processo criativo e executivo.</div>
+          <ul class="global-items-list"><li>Conceito e storytelling</li><li>Moodboard e renderizações</li><li>Fluxos e operação</li></ul>
+        </div>
+        <div class="global-item">
+          <div class="global-num">05</div>
+          <div class="global-title">Simulação Operacional</div>
+          <div class="global-desc">Pouquíssimas agências fazem isso — é um diferencial competitivo de alto nível.</div>
+          <ul class="global-items-list"><li>Simulação de fluxo</li><li>Simulação de credenciamento</li><li>Simulação de palco</li><li>Simulação de emergência</li></ul>
+        </div>
+        <div class="global-item">
+          <div class="global-num">06</div>
+          <div class="global-title">Experiência Sensorial</div>
+          <div class="global-desc">Camada de experiência que transforma um evento em memória afetiva.</div>
+          <ul class="global-items-list"><li>Aromatização</li><li>Sound design</li><li>Luz cênica narrativa</li><li>Ambientação emocional</li></ul>
+        </div>
+        <div class="global-item" style="grid-column: span 2;">
+          <div class="global-num">07</div>
+          <div class="global-title">Pós-evento Premium</div>
+          <div class="global-desc">Entrega que perpetua o valor do evento e gera conexão com as próximas edições.</div>
+          <ul class="global-items-list" style="columns: 2; gap: 32px;"><li>Relatório cinematográfico</li><li>Aftermovie profissional</li><li>Dados e métricas do evento</li><li>Insights e melhorias futuras</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-left">FIRMA Produções · CNPJ 32.261.528/0001-00 · (85) 99781-1222</div>
+  <div class="footer-right">Fórum de Mantenedores 2026 · ARCO Educação</div>
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map = { overview: 0, entregaveis: 1, fases: 2, global: 3 };
+  document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
+}
+function togglePhase(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+  header.querySelector('.phase-toggle').textContent = isOpen ? '+ Ver detalhes' : '— Recolher';
+}
+</script>
+</body>
+</html>
